@@ -1,0 +1,36 @@
+name: Ønsker en guide
+description: Mangler der en guide om noget? Skriv det her, så kan vi eller en anden skrive den.
+title: "Ønsket guide: "
+labels: ["ønsket-guide"]
+body:
+  - type: input
+    id: emne
+    attributes:
+      label: Hvad skal guiden handle om?
+      placeholder: F.eks. sådan laver du en whitelist med venner
+    validations:
+      required: true
+  - type: textarea
+    id: indhold
+    attributes:
+      label: Hvad skal den forklare?
+      description: Hvad prøvede du at finde ud af, og hvor gik du i stå?
+    validations:
+      required: true
+  - type: dropdown
+    id: til-hvem
+    attributes:
+      label: Hvem er den til?
+      options:
+        - Ny spiller på MCHub
+        - En der har sin egen server
+        - En der hjælper med at drive en server
+        - Ved ikke
+    validations:
+      required: true
+  - type: checkboxes
+    id: skrive
+    attributes:
+      label: Vil du selv skrive den?
+      options:
+        - label: Ja, jeg vil gerne skrive den

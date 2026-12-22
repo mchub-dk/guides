@@ -1,0 +1,60 @@
+name: CI
+
+# Runs on every PR, also from forks. Only GitHub's own runners: this repo is
+# public, so a PR could change this file and run its own code on the runner.
+# Never use the self-hosted mchub runners here.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Tjek guides
+        run: npm run validate
+
+  # Same check as pr-template.yml in mchub-dk/.github (which runs on the
+  # self-hosted runners, so it is not called from here). Keep them in step.
+  pr-template:
+    if: github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Tjek beskrivelsen
+        env:
+          # Untrusted text: only ever passed as a variable, never into the script.
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          body=$(printf '%s\n' "$BODY" | tr -d '\r' | sed -E 's/<!--.*-->//g; /<!--/,/-->/d')
+          section() {
+            printf '%s\n' "$body" | awk -v h="## $1" '$0 == h { on = 1; next } /^## / { on = 0 } on'
+          }
+          fail=0
+          error() { echo "::error::$1"; fail=1; }
+          for h in 'Hvad ændres, og hvorfor?' 'Hvordan er det testet?' 'Tjek'; do
+            if ! printf '%s\n' "$body" | grep -qxF "## $h"; then
+              error "Mangler overskriften \"## $h\". Brug skabelonen, der kommer frem, når du laver en PR"
+            elif ! section "$h" | grep -q '[^[:space:]]'; then
+              error "Intet skrevet under \"## $h\""
+            fi
+          done
+          if section Tjek | grep -qE '^[-*] \[ \]'; then
+            error 'Der er felter under "## Tjek", som ikke er krydset af'
+          fi
+          exit $fail

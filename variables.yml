@@ -1,0 +1,10 @@
+# The variables a guide can use as {{name}}. Only the names live here: the
+# values are set by the website (mchub-dk/frontend), so they stand in one
+# place. A new name needs a value there before a guide uses it.
+network: Adressen alle servere joines igennem (mc.mchub.dk)
+link: Adressen man joiner for at få en kode til at koble Discord (link.mchub.dk)
+discord: Link til MCHubs Discord
+maxServers: Hvor mange servere en spiller må have
+maxSnapshots: Hvor mange backups der gemmes pr. server
+idleMinutes: Minutter uden spillere, før en server slukker af sig selv
+storageDays: Dage en slettet server gemmes, før den er væk

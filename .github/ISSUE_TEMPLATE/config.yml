@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Brug for hjælp med din server?
+    url: https://mchub.dk/help
+    about: Her er kun guides. Spørgsmål om din egen server hører til på hjælpesiden.

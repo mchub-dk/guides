@@ -1,0 +1,20 @@
+name: Fejl i en guide
+description: Står der noget forkert, eller virker en kommando ikke som guiden siger?
+title: "Fejl i guide: "
+labels: ["fejl"]
+body:
+  - type: input
+    id: guide
+    attributes:
+      label: Hvilken guide?
+      description: Link til guiden på mchub.dk
+      placeholder: https://mchub.dk/guides/kom-i-gang/opret-server
+    validations:
+      required: true
+  - type: textarea
+    id: fejl
+    attributes:
+      label: Hvad er forkert?
+      description: Hvad står der, og hvad skete der i stedet?
+    validations:
+      required: true
