@@ -2,10 +2,10 @@
 title: Skift Minecraft-version
 description: Skift din server til en anden type eller version af Minecraft.
 order: 4
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
-Skriv `/sm version`, og klik dig frem til type og version i chatten.
+Skriv `/sm version`, og klik dig frem til type og version. I limboen får du en menu, andre steder vises knapperne i chatten.
 
 ```mc
 /sm version
